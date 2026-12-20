@@ -20,7 +20,7 @@ for (const f of ['.env.local', '.env']) {
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json' };
-const { default: api } = await import(pathToFileURL(path.join(root, 'api', '[...path].js')).href);
+const { default: api } = await import(pathToFileURL(path.join(root, 'api', 'index.js')).href);
 
 http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://localhost');

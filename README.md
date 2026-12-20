@@ -31,7 +31,7 @@ Cẩm nang du lịch 12 làng nghề quanh Hà Nội: đường đi từ vị tr
 
 Không có `GEMINI_API_KEY`, `GOOGLE_MAPS_API_KEY` hay `GOOGLE_CLIENT_ID` thì trang vẫn chạy: trợ lý dùng chế độ ngoại tuyến, bản đồ dùng khung nhúng, nút Google ẩn đi.
 
-Vercel gói Hobby giới hạn 12 hàm, nên toàn bộ API gộp trong một hàm `api/[...path].js`. Phần giao diện là tệp tĩnh, không cần bước build.
+Vercel gói Hobby giới hạn 12 hàm, nên toàn bộ API gộp trong một hàm `api/index.js`. Phần giao diện là tệp tĩnh, không cần bước build.
 
 ## Chạy trên máy
 
@@ -58,7 +58,7 @@ npm test
 ## Cấu trúc
 
 ```
-api/[...path].js     một hàm serverless cho toàn bộ /api
+api/index.js     một hàm serverless cho toàn bộ /api
 lib/                 CSDL, xác thực, các nhóm route (auth, data, admin, ai)
 public/              giao diện tĩnh (index.html, css, js ES module, data, i18n, img)
 scripts/             dev server, kiểm thử, và công cụ lấy ảnh/dữ liệu từ bản gốc
