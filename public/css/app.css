@@ -61,11 +61,10 @@ button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 @media(max-width:1180px){.brand span{display:none}.nav a{padding:10px 9px}}
 @media(max-width:860px){.langsel{min-height:36px;padding:0 6px;font-size:13px;max-width:92px}.nav{margin-left:0}.nav a{padding:10px 9px;font-size:15px}.top .in{gap:6px;padding-block:8px}.acct span.nm{display:none}.acct{padding:0 4px}.acct.out{padding:0 12px}}
 
-@media(max-width:700px){.top .in{flex-wrap:wrap}.brand{margin-right:auto}.nav{order:5;flex:1 0 100%;margin:0 -6px;padding-bottom:2px}.nav a{padding:8px 11px}.view{padding-top:132px}html{scroll-padding-top:116px}.hero .in{padding-top:150px}}
+@media(max-width:900px){.top .in{flex-wrap:wrap}.brand{margin-right:auto}.nav{order:5;flex:1 0 100%;margin:0 -6px;padding-bottom:2px}.nav a{padding:8px 11px}.view{padding-top:132px}html{scroll-padding-top:116px}.hero .in{padding-top:150px}}
 
 /* Cảnh rạng sáng: chuyển động duy nhất tự chạy khi vào trang */
 .hero{position:relative;min-height:clamp(600px,96vh,880px);display:flex;align-items:flex-end;color:#fff;background:#0a1430;isolation:isolate;overflow:hidden}
-.hero>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .hero .in{width:100%;max-width:calc(1160px + 10vw);padding:120px max(5vw,18px) clamp(40px,7vh,76px)}
 .kicker{font-weight:600;margin:0 0 10px;color:#ffd9a0}
 .hero h1{font-size:clamp(34px,5vw,58px);max-width:15em;margin-bottom:.35em}
@@ -74,22 +73,12 @@ button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 .trust{list-style:none;display:flex;gap:10px 26px;flex-wrap:wrap;margin:26px 0 0;padding:0;font-weight:500}.trust li{display:flex;align-items:center;gap:8px}.trust svg{width:20px;height:20px;flex:none}
 .hero .in>*{animation:rise .9s var(--ease) both}.hero .in>*:nth-child(2){animation-delay:.12s}.hero .in>*:nth-child(3){animation-delay:.24s}.hero .in>*:nth-child(4){animation-delay:.36s}.hero .in>*:nth-child(5){animation-delay:.48s}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
-#sun{animation:sunrise 3.2s var(--ease) both}@keyframes sunrise{from{transform:translateY(120px);opacity:.2}}
-#glow{animation:glow 3.2s ease-out both}@keyframes glow{from{opacity:0}}
-.smoke{animation:smoke 5.5s ease-out infinite;transform-box:fill-box;transform-origin:50% 100%}.smoke.b{animation-delay:2.7s}
-@keyframes smoke{0%{transform:translateY(20px) scale(.5);opacity:0}25%{opacity:.55}100%{transform:translateY(-70px) scale(1.5);opacity:0}}
-.sway{transform-origin:0 0;animation:sway 4.8s ease-in-out infinite alternate}.sway.b{animation-duration:6.1s;animation-delay:-2s}.sway.c{animation-duration:5.4s;animation-delay:-3.3s}
-@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
-.hang{transform-origin:50% 0;transform-box:fill-box;animation:hang 3.6s ease-in-out infinite alternate}@keyframes hang{from{transform:skewX(-3deg)}to{transform:skewX(3deg)}}
-.dfly{animation:fly 26s linear 2s infinite both}.dfly g{animation:flap .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-@keyframes fly{0%{transform:translate(-80px,430px)}35%{transform:translate(560px,340px)}70%{transform:translate(1080px,400px)}100%{transform:translate(1700px,300px)}}@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.55)}}
-@media(max-width:700px){.hero>svg{opacity:.5}.trust{gap:8px 18px;font-size:15px}}
+@media(max-width:700px){.trust{gap:8px 18px;font-size:15px}}
 
 /* Giới thiệu, đĩa men lam */
 .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,4vw,60px);align-items:center}
 .facts{display:grid;gap:14px;margin-top:18px}.fact{border-left:4px solid var(--lam);padding:4px 0 4px 16px}.fact b{display:block;font-size:13.5px;color:var(--mute);font-weight:600}.fact span{font-weight:600}
-.plate{width:100%;max-width:440px;justify-self:center;aspect-ratio:1}.plate .ring{transform-origin:300px 300px;animation:spin 160s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:820px){.split{grid-template-columns:1fr}.plate{max-width:320px}}
+@media(max-width:820px){.split{grid-template-columns:1fr}.mosaic{max-width:380px}}
 
 /* Thẻ làng */
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px;align-items:center}
@@ -187,7 +176,7 @@ dialog.sm{max-width:min(440px,94vw)}
 .book{background:linear-gradient(160deg,#152c66,#1f3f8f);color:#fff;border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:var(--sh)}.book h3{color:#fff;font-size:24px}
 .stampg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
 .stamp{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.45);display:grid;place-items:center;text-align:center;position:relative;padding:8px;background:rgba(255,255,255,.07)}
-.stamp svg{width:58%;opacity:.55;filter:grayscale(1) brightness(1.7)}.stamp span{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;background:#152c66;padding:0 6px;border-radius:6px}
+.stamp svg{width:58%;opacity:.55;filter:grayscale(1) brightness(1.7)}.stamp .nm2{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;background:#152c66;padding:0 6px;border-radius:6px}
 .stamp.on{border:3px solid var(--vang);background:rgba(255,255,255,.95);transform:rotate(-8deg)}.stamp.on svg{opacity:1;filter:none}.stamp.on span{background:var(--son);color:#fff}
 .stamp.new{animation:press .7s var(--ease)}@keyframes press{0%{transform:scale(2.2) rotate(-30deg);opacity:0}55%{transform:scale(.88) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
 .prog{height:12px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden;margin:16px 0 6px}.prog i{display:block;height:100%;background:var(--vang);border-radius:999px;transition:width .9s var(--ease)}
@@ -220,3 +209,17 @@ dialog.sm{max-width:min(440px,94vw)}
 .utable{width:100%;border-collapse:collapse;font-size:14.5px}.utable th,.utable td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}.utable th{color:var(--mute);font-size:13px}
 @media(max-width:860px){.biz{grid-template-columns:1fr}.bnav{position:static;display:flex;overflow-x:auto}.bnav button{flex:none}.qrbox{grid-template-columns:1fr}}@media(max-width:600px){.ed{grid-template-columns:1fr}}
 @media print{.top,.stk,.bnav,.toast,button{display:none!important}.view{padding-top:0}}
+
+/* Ảnh thật: nền đầu trang, ô ảnh giới thiệu, ảnh nhỏ thay cho tranh vẽ */
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:kb 10s var(--ease) both}
+@keyframes kb{from{transform:scale(1.08)}}
+.hero .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,20,48,.88),rgba(10,20,48,.52) 58%,rgba(10,20,48,.12)),linear-gradient(0deg,rgba(10,20,48,.6),transparent 45%)}
+.heroCr{position:absolute;right:12px;bottom:80px;font-size:11px;color:#fff;opacity:.75;text-decoration:none;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;aspect-ratio:1;width:100%;max-width:460px;justify-self:center}
+.mosaic figure{margin:0;position:relative;border-radius:14px;overflow:hidden;box-shadow:var(--sh)}.mosaic figure:first-child{grid-row:span 2}
+.mosaic img,.lc .ic img,.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.mosaic figcaption{position:absolute;inset:auto 0 0 0;padding:22px 10px 6px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+.lc .ic{overflow:hidden}.lc .ic img{border-radius:12px}
+.strip figure{margin:0;width:128px}.strip figure>div{height:92px;border-radius:14px;overflow:hidden;box-shadow:var(--sh)}.strip figcaption{font-size:13px;margin-top:4px;text-align:center}
+.stamp .ph{position:absolute;inset:8px;border-radius:50%;overflow:hidden}.stamp .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.75);opacity:.6}.stamp.on .ph img{filter:none;opacity:1}
+.prod .head img.t{width:68px;height:56px;border-radius:12px;object-fit:cover}

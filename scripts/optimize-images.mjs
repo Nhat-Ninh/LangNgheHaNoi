@@ -12,7 +12,7 @@ for (const list of Object.values(photos)) for (const p of list) {
   const jpg = out.replace(/\.webp$/, '.jpg');
   if (fs.existsSync(jpg)) {
     before += fs.statSync(jpg).size;
-    await sharp(fs.readFileSync(jpg)).rotate().resize({ width: 900, withoutEnlargement: true }).webp({ quality: 70, effort: 5 }).toFile(out);
+    await sharp(fs.readFileSync(jpg)).rotate().resize({ width: 900, height: 900, fit: 'inside', withoutEnlargement: true }).webp({ quality: 70, effort: 5 }).toFile(out);
     fs.unlinkSync(jpg);
   }
   const m = await sharp(fs.readFileSync(out)).metadata();

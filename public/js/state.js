@@ -53,3 +53,6 @@ export const productsOf = vid => {
 export const coverOf = v => profileOf(v.id)?.img || S.photos[v.id]?.[0] || null;
 export const fromPrice = vid => { const p = workshopsOf(vid).map(w => +w.price).filter(x => x > 0); return p.length ? Math.min(...p) : 0; };
 export { fmtKm };
+/** Ảnh nhỏ của làng (ảnh thật nếu có, tranh minh họa nếu chưa có ảnh). */
+import { art } from './art.js';
+export const thumb = (v, cls = '', w = 160, h = 120) => { const c = coverOf(v); return c ? `<img class="${cls}" src="${c.src || c}" alt="" loading="lazy" decoding="async" width="${w}" height="${h}">` : art(v.id, cls); };

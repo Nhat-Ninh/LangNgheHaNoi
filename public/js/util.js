@@ -68,3 +68,5 @@ export const hav = (a, b) => {
   return 2 * R * Math.asin(Math.sqrt(x));
 };
 export const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+/** Giấy phép ảnh: có link thì thành liên kết (CC0 không có trang riêng). */
+export const lic = p => (p.licenseUrl ? `<a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>` : esc(p.license));

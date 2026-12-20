@@ -10,3 +10,6 @@ scripts/wiki-candidates.json
 scripts/openverse-candidates.json
 .dev.log
 legacy/*.log
+
+.vercel
+.env*

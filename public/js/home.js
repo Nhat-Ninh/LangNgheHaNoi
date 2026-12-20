@@ -1,6 +1,6 @@
 // Trang chủ: danh sách làng, bảng trải nghiệm, sản phẩm, ảnh, địa danh, nguồn, đĩa men lam.
-import { $, $$, esc, vnd, km as fmtKm, mins } from './util.js';
-import { S, t, craftName, startName, roadKm, driveMin, sortedByDist, workshopsOf, profileOf, productsOf, coverOf, fromPrice, wsName } from './state.js';
+import { $, $$, esc, vnd, km as fmtKm, mins, lic } from './util.js';
+import { S, t, thumb, craftName, startName, roadKm, driveMin, sortedByDist, workshopsOf, profileOf, productsOf, coverOf, fromPrice, wsName } from './state.js';
 import { art } from './art.js';
 
 const hue = i => `hsl(${(i * 31 + 205) % 360} 42% 46%)`;
@@ -8,18 +8,11 @@ const search = (v, where) => where === 'pin' ? `https://www.pinterest.com/search
 export const searchLinks = search;
 
 export function hydrateArt() {
-  $$('[data-art]').forEach(el => { el.innerHTML = art(el.dataset.art); });
-  $('#strip').innerHTML = S.villages.map(v => `<span title="${esc(v.name)}: ${esc(craftName(v))}">${art(v.id)}</span>`).join('');
-  // Đĩa men lam: 12 biểu tượng nghề xếp quanh vành đĩa, vành quay rất chậm.
-  const n = S.villages.length, R = 218;
-  const items = S.villages.map((v, i) => {
-    const a = (i / n) * Math.PI * 2 - Math.PI / 2, x = 300 + Math.cos(a) * R - 34, y = 300 + Math.sin(a) * R - 27;
-    return `<svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="68" height="54" viewBox="0 0 200 160">${art(v.id).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`;
-  }).join('');
-  $('#plate').innerHTML = `<defs><radialGradient id="pl" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8eefb"/></radialGradient></defs>
-    <circle cx="300" cy="300" r="292" fill="url(#pl)" stroke="#1f3f8f" stroke-width="6"/><circle cx="300" cy="300" r="270" fill="none" stroke="#1f3f8f" stroke-width="2"/>
-    <g class="ring">${items}</g><circle cx="300" cy="300" r="150" fill="none" stroke="#1f3f8f" stroke-width="2" stroke-dasharray="3 9"/>
-    <path d="M220 300c30-60 70 40 100-10s60 30 60 30" stroke="#1f3f8f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="360" cy="236" r="17" fill="#c8322b"/>`;
+  $$('[data-art]').forEach(el => { const v = S.byId[el.dataset.art]; if (v) el.innerHTML = thumb(v, '', 76, 64); });
+  $('#strip').innerHTML = S.villages.filter(v => S.photos[v.id]?.length).map(v => { const c = S.photos[v.id][0]; return `<figure><div><img src="${esc(c.src)}" alt="${esc(c.caption)}" loading="lazy" width="128" height="92"></div><figcaption>${esc(v.name)}</figcaption></figure>`; }).join('');
+  // Ô ảnh giới thiệu: ba ảnh thật ở ba cụm làng
+  $('#plate').innerHTML = ['battrang', 'vanphuc', 'quangphucau'].map(id => { const c = S.photos[id]?.[0], v = S.byId[id]; return c ? `<figure><img src="${esc(c.src)}" alt="${esc(c.caption)}" loading="lazy" width="${c.w}" height="${c.h}"><figcaption>${esc(v.name)} · ${esc(craftName(v))}</figcaption></figure>` : ''; }).join('');
+  fetch('/data/hero.json').then(r => r.json()).then(x => { const el = $('#heroCr'); el.href = x.page; el.textContent = `${x.caption}. © ${x.author}, ${x.license}`; }).catch(() => {});
 }
 
 /* ---------- Thẻ làng ---------- */
@@ -81,7 +74,7 @@ export function renderProducts() {
   $('#pgrid').innerHTML = list.map(({ v, g, p }) => {
     const price = p.priceRange || p.price, rows = [['Chất liệu', p.material], ['Cách làm', p.technique], ['Đặc điểm', p.features || p.desc], ['Bảo quản', p.care], ['Làm quà', p.giftFit]].filter(r => r[1]);
     const buy = (g.whereToBuy || []).slice(0, 3).map(b => `<a href="${esc(b.url || '#')}" target="_blank" rel="noopener">${esc(b.name || b.where || 'Nơi mua')}</a>`).join('');
-    return `<article class="prod"><div class="head">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" width="68" height="56">` : art(v.id)}<div><div class="vill">${esc(v.name)}${p.category ? ' · ' + esc(p.category) : ''}</div><b>${esc(p.name)}</b></div></div>
+    return `<article class="prod"><div class="head">${p.img ? `<img class="t" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" width="68" height="56">` : thumb(v, 't', 68, 56)}<div><div class="vill">${esc(v.name)}${p.category ? ' · ' + esc(p.category) : ''}</div><b>${esc(p.name)}</b></div></div>
     <div class="price">${price ? esc(price) : '<span class="mute" style="font-weight:500">Chưa có giá đáng tin cậy, hãy hỏi cơ sở</span>'}${p.priceSource ? ` <a class="small" href="${esc(p.priceSource)}" target="_blank" rel="noopener">nguồn giá</a>` : ''}</div>
     <dl class="kv">${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${buy ? `<div class="buy">${buy}</div>` : ''}</article>`;
   }).join('') || '<div class="empty">Chưa có sản phẩm nào khớp bộ lọc.</div>';
@@ -90,7 +83,7 @@ export function renderProducts() {
 /* ---------- Ảnh và nguồn ---------- */
 export function renderPhotos() {
   const figs = [];
-  for (const v of S.villages) for (const p of S.photos[v.id] || []) figs.push(`<figure><img src="${esc(p.src)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="${esc(p.caption)}"><figcaption>${esc(p.caption)}<small>${esc(v.name)} · ${esc(p.kind)} · ${esc(p.author)} · <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a> · <a href="${esc(p.page)}" target="_blank" rel="noopener">trang gốc</a></small></figcaption></figure>`);
+  for (const v of S.villages) for (const p of S.photos[v.id] || []) figs.push(`<figure><img src="${esc(p.src)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="${esc(p.caption)}"><figcaption>${esc(p.caption)}<small>${esc(v.name)} · ${esc(p.kind)} · ${esc(p.author)} · ${lic(p)} · <a href="${esc(p.page)}" target="_blank" rel="noopener">trang gốc</a></small></figcaption></figure>`);
   $('#gal').innerHTML = figs.join('') || '<div class="empty">Chưa có ảnh nào.</div>';
   $('#photoSrc').innerHTML = S.villages.map(v => `<div class="panel" style="margin:0"><b>${esc(v.name)}</b><div class="small mute">${S.photos[v.id]?.length ? S.photos[v.id].length + ' ảnh có giấy phép trên trang' : 'Chưa có ảnh tự do, trang dùng tranh minh họa'}</div>
     <div class="acts2"><a class="btn sm ghost" href="${esc(search(v, 'pin'))}" target="_blank" rel="noopener">Pinterest</a><a class="btn sm ghost" href="${esc(search(v, 'g'))}" target="_blank" rel="noopener">Google Hình ảnh</a></div></div>`).join('');

@@ -26,6 +26,9 @@ const PICKS = [
   ['hathai', 'Hanoi-Atelier de peinture sur laque (3).jpg', 'Xưởng vẽ tranh sơn mài ở Hà Nội', 'minh họa nghề'],
   ['hathai', 'Hanoi-Atelier de peinture sur laque (4).jpg', 'Vẽ tranh sơn mài trong xưởng ở Hà Nội', 'minh họa nghề'],
   ['chuyenmy', 'Hanoi-Application de nacre sur la laque (4).jpg', 'Vỏ trai, xà cừ: nguyên liệu của nghề khảm (xưởng ở Hà Nội)', 'minh họa nghề'],
+  ['sondong', 'Tây Phương Pagoda - 06.jpg', 'Tượng gỗ ở chùa Tây Phương (Thạch Thất), vùng có truyền thống tạc tượng', 'minh họa nghề'],
+  ['chuong', 'Conical hat, Viet, Thanh Oai, Hanoi, 1999, palm leaves with bamboo frame - Vietnamese Women\'s Museum - Hanoi, Vietnam - DSC03996.JPG', 'Chiếc nón lá làm ở Thanh Oai, Hà Nội (hiện vật Bảo tàng Phụ nữ Việt Nam)', 'minh họa nghề'],
+  ['kieuky', 'Boy Buddha statue, Restored Le dynasty, 17th-18th century, crimson and gilded wood - National Museum of Vietnamese History - Hanoi, Vietnam - DSC05664.JPG', 'Tượng gỗ sơn son thếp vàng (hiện vật Bảo tàng Lịch sử Quốc gia): nơi dùng vàng quỳ của nghề dát vàng', 'minh họa nghề'],
 ];
 
 const titles = PICKS.map(p => 'File:' + p[1]);
@@ -65,7 +68,7 @@ for (const [vid, file, caption, kind] of PICKS) {
     author: strip(m.Artist?.value).slice(0, 80) || 'Không rõ', license: strip(m.LicenseShortName?.value),
     licenseUrl: strip(m.LicenseUrl?.value) || '', page: ii.descriptionurl, file,
   });
-  console.log(name.padEnd(18), (fs.statSync(dest).size / 1024).toFixed(0).padStart(4), 'KB', strip(m.LicenseShortName?.value), '|', strip(m.Artist?.value).slice(0, 40));
+  console.log(name.padEnd(18), (fs.statSync(fs.existsSync(dest) ? dest : dest.replace('.jpg', '.webp')).size / 1024).toFixed(0).padStart(4), 'KB', strip(m.LicenseShortName?.value), '|', strip(m.Artist?.value).slice(0, 40));
 }
 fs.writeFileSync(path.join(root, 'public/data/photos.json'), JSON.stringify(out));
 console.log('\nĐã ghi public/data/photos.json cho', Object.keys(out).length, 'làng');

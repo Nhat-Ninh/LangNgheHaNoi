@@ -88,7 +88,7 @@ export async function renderPassport(newId) {
   $('#ppGate').hidden = !!u; $('#ppMain').hidden = !u; if (!u) return;
   $('#ppName').textContent = u.name;
   const n = Object.keys(S.stamps).length;
-  $('#stampg').innerHTML = S.villages.map(v => `<div class="stamp ${S.stamps[v.id] ? 'on' : ''} ${v.id === newId ? 'new' : ''}" title="${esc(v.name)}${S.stamps[v.id] ? ' · ' + dmy(S.stamps[v.id]) : ''}">${art(v.id)}<span>${esc(v.name.replace(/^Làng /, ''))}</span></div>`).join('');
+  $('#stampg').innerHTML = S.villages.map(v => `<div class="stamp ${S.stamps[v.id] ? 'on' : ''} ${v.id === newId ? 'new' : ''}" title="${esc(v.name)}${S.stamps[v.id] ? ' · ' + dmy(S.stamps[v.id]) : ''}">${S.photos[v.id]?.[0] ? `<span class="ph"><img src="${esc(S.photos[v.id][0].src)}" alt="" loading="lazy"></span>` : art(v.id)}<span class="nm2">${esc(v.name.replace(/^Làng /, ''))}</span></div>`).join('');
   requestAnimationFrame(() => ($('#ppBar').style.width = Math.min(100, n * 10) + '%'));
   $('#ppTxt').textContent = `${n}/12 dấu. ${n >= 10 ? 'Bạn đã đủ điều kiện nhận quà.' : n >= 5 ? `Còn ${10 - n} dấu nữa để nhận quà.` : `Còn ${5 - n} dấu nữa để nhận voucher.`}`;
   $('#rw').innerHTML = `<div><b>${n >= 5 ? '✓ ' : ''}5 dấu: voucher</b><span class="small">Đưa trang này cho cơ sở khi mua hàng hoặc đặt trải nghiệm tiếp theo.</span></div><div><b>${n >= 10 ? '✓ ' : ''}10 dấu: quà làng nghề</b><span class="small">Nhận tại điểm đón khách của một cơ sở tham gia.</span></div>`;
