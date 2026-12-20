@@ -59,7 +59,7 @@ button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 .menu a:hover,.menu button:hover{background:var(--tint)}.menu .who{padding:8px 12px;border-bottom:1px solid var(--line);margin-bottom:4px}.menu .who b{display:block}
 @keyframes pop{from{opacity:0;transform:scale(.94) translateY(-6px)}}
 @media(max-width:1180px){.brand span{display:none}.nav a{padding:10px 9px}}
-@media(max-width:860px){.langsel{min-height:36px;padding:0 6px;font-size:13px;max-width:92px}.nav{margin-left:0}.nav a{padding:10px 9px;font-size:15px}.top .in{gap:6px;padding-block:8px}.acct span.nm{display:none}.acct{padding:0 4px}.acct.out{padding:0 12px}}
+@media(max-width:860px){.langsel{min-height:36px;padding:0 6px;font-size:13px;max-width:92px}.nav{margin-left:0}.nav a{padding:10px 9px;font-size:15px}.top .in{gap:6px;padding-block:8px}.acct span.nm{display:none}.acct{padding:0 4px}.acct.out{padding:0 12px}.acct.out span.nm{display:inline;font-size:13.5px}}
 
 @media(max-width:900px){.top .in{flex-wrap:wrap}.brand{margin-right:auto}.nav{order:5;flex:1 0 100%;margin:0 -6px;padding-bottom:2px}.nav a{padding:8px 11px}.view{padding-top:132px}html{scroll-padding-top:116px}.hero .in{padding-top:150px}}
 
@@ -223,3 +223,4 @@ dialog.sm{max-width:min(440px,94vw)}
 .strip figure{margin:0;width:128px}.strip figure>div{height:92px;border-radius:14px;overflow:hidden;box-shadow:var(--sh)}.strip figcaption{font-size:13px;margin-top:4px;text-align:center}
 .stamp .ph{position:absolute;inset:8px;border-radius:50%;overflow:hidden}.stamp .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.75);opacity:.6}.stamp.on .ph img{filter:none;opacity:1}
 .prod .head img.t{width:68px;height:56px;border-radius:12px;object-fit:cover}
+@media(max-width:900px){html{scroll-padding-top:116px}}
