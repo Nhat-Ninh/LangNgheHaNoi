@@ -1,0 +1,12 @@
+node_modules/
+.data/
+.env
+.env.local
+.vercel/
+*.log
+scripts/photo-candidates.json
+scripts/geo-candidates.json
+scripts/wiki-candidates.json
+scripts/openverse-candidates.json
+.dev.log
+legacy/*.log
